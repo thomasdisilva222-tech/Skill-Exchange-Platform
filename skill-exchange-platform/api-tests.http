@@ -1,0 +1,55 @@
+@baseUrl = http://localhost:8080
+@aliceToken = {{loginAlice.response.body.token}}
+@bobToken = {{loginBob.response.body.token}}
+
+### 1. Login as Alice (run this first)
+# @name loginAlice
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "alice@demo.com", "password": "Demo@123" }
+
+### 2. Login as Bob
+# @name loginBob
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "bob@demo.com", "password": "Demo@123" }
+
+### 3. Skills catalogue (public)
+GET {{baseUrl}}/api/skills
+
+### 4. Alice: my profile
+GET {{baseUrl}}/api/users/me
+Authorization: Bearer {{aliceToken}}
+
+### 5. Alice: my matches (Bob should appear with mutual: true)
+GET {{baseUrl}}/api/matches
+Authorization: Bearer {{aliceToken}}
+
+### 6. Alice: search teachers
+GET {{baseUrl}}/api/users/search?skill=guitar
+Authorization: Bearer {{aliceToken}}
+
+### 7. Alice: send exchange request to Bob (Alice teaches Java, wants Guitar)
+POST {{baseUrl}}/api/exchanges
+Authorization: Bearer {{aliceToken}}
+Content-Type: application/json
+
+{ "providerId": 3, "offeredSkillId": 1, "requestedSkillId": 10, "message": "Let's swap!" }
+
+### 8. Bob: accept the request
+PUT {{baseUrl}}/api/exchanges/1/accept
+Authorization: Bearer {{bobToken}}
+
+### 9. Bob: send a chat message
+POST {{baseUrl}}/api/exchanges/1/messages
+Authorization: Bearer {{bobToken}}
+Content-Type: application/json
+
+{ "content": "When are you free this weekend?" }
+
+### 10. Alice: read the chat
+GET {{baseUrl}}/api/exchanges/1/messages
+Authorization: Bearer {{aliceToken}}
+
