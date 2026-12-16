@@ -3058,3 +3058,71 @@ h4,
 .card-title {
     color: #4B3527;
 }
+
+/* Project Presentation Section */
+
+.dashboard-presentation {
+  margin-top: 35px;
+  padding: 28px;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-presentation .dashboard-recent-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.presentation-viewer {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border, #e5e7eb);
+  background: #f3f3f3;
+}
+
+.presentation-viewer iframe {
+  display: block;
+  width: 100%;
+  min-height: 650px;
+}
+
+.presentation-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.presentation-footer a {
+  color: var(--primary, #7652a8);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.presentation-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .dashboard-presentation {
+    padding: 16px;
+  }
+
+  .dashboard-presentation .dashboard-recent-heading,
+  .presentation-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .presentation-viewer iframe {
+    min-height: 450px;
+  }
+}

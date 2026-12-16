@@ -245,6 +245,55 @@ export default function Dashboard() {
             <ArrowRight size={18} />
           </Link>
         </div>
+
+      {/* Project Presentation */}
+      <section className="dashboard-presentation">
+        <div className="dashboard-recent-heading">
+          <div>
+            <span className="dashboard-section-label">
+              OUR PROJECT
+            </span>
+            <h2>Skill Exchange Presentation</h2>
+            <p>
+              Explore our project presentation and learn how
+              Skillora connects people through skill sharing.
+            </p>
+          </div>
+
+          <a
+            href="/Skill-Exchange-Presentation.pptx"
+            download
+            className="dashboard-primary-btn"
+          >
+            Download PPT
+          </a>
+        </div>
+
+        <div className="presentation-viewer">
+          <iframe
+            src="/Skill-Exchange-Presentation.pdf"
+            title="Skill Exchange Project Presentation"
+            width="100%"
+            height="650"
+            style={{ border: 'none' }}
+          />
+        </div>
+
+        <div className="presentation-footer">
+          <span>
+            Skillora - Skill Exchange Platform
+          </span>
+
+          <a
+            href="/Skill-Exchange-Presentation.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open PDF in full screen
+          </a>
+        </div>
+      </section>
+
       </section>
 
       {/* Recent exchanges */}
